@@ -1,140 +1,25 @@
-# 飞书 CLI 技能仓库
+# 飞书 CLI 技能与示例
 
-> 让 AI 成为你的飞书管家 —— 一键完成会议自动化、内容创作、项目初始化等重复工作
+这里有一组资讯处理示例、一份微信消息看板使用指南，以及一条演示文稿技能的来源记录。按任务选择下表中的入口即可。默认分支为 `master`。
 
-**仓库**: https://github.com/JaceLee1/feishu-cli-skills  
-**版本**: 1.0.0  
-**许可证**: MIT
+| 你想做什么 | 仓库里有什么 | 开始前先看 |
+|---|---|---|
+| 筛选公开资讯，评估如何接入飞书 | [info-monitor](skills/info-monitor/SKILL.md) 的说明、网页处理与飞书推送模块、28 条站点配置 | 示例需要自己的调用程序。没有内置定时任务、历史库或一键启动命令。 |
+| 了解微信群消息整理流程 | [wechat-radar](skills/wechat-radar/SKILL.md) 的操作说明 | 仓库没有附带看板程序、微信工具或个人数据。原始上游和许可待核。 |
+| 查找图片版演示文稿工作流 | [visual-style-ppt-skill](skills/visual-style-ppt-skill/README.md) 的来源说明 | 目录里只有 README，不能作为完整技能安装。 |
 
----
+## 第一次使用
 
-## 📦 技能包内容
+1. 先读[安装与检查](installation-guide.md)。只看说明不需要安装，也无需登录飞书或微信。
+2. 按[使用示例](usage-guide.md)用虚构标题或模拟消息验证理解。需要联网前，另核站点条款、数据去向与账号权限。
+3. 若宿主支持读取 `SKILL.md`，按其说明选择单个技能目录。装入说明文件不会自动安装第三方应用，也不会开通发送权限。
 
-### 核心 Skills
+## 旧版说明
 
-| Skill | 功能 | 典型场景 |
-|-------|------|----------|
-| lark-content-factory | 内容工厂 | 会议纪要→多格式输出 |
-| lark-meeting-automation | 会议自动化 | 会前安排 + 会后纪要 |
-| lark-doc-enhancer | 文档增强 | 智能添加 Callout/表格/画板 |
-| lark-project-setup | 项目 Setup | 一键创建项目环境 |
-| info-monitor | 信息监控 | 监控飞书消息/文档变更 |
+早期 v1.0.0 清单列过 `lark-content-factory`、`lark-meeting-automation`、`lark-doc-enhancer` 和 `lark-project-setup`。当前仓库没有这四个目录，也没有对应的 v1.0.0 下载标签。旧计划、测试记录、配置示例和批处理文件仅供追溯。请勿按其中的本机路径创建链接或粘贴凭据。
 
-### 文档
+## 使用权与风险
 
-| 文档 | 说明 |
-|------|------|
-| README.md | 本文件（快速开始） |
-| installation-guide.md | 详细安装指南 |
-| usage-guide.md | 使用指南 |
-| feishu-cli-skills-plan.md | 完整开发规划 |
-| feishu-cli-skills-summary.md | 执行总结 |
+本仓有权许可的代码和配套文档沿用 [MIT 许可](LICENSE)。可商用、修改和再分发，复制软件或实质部分时请保留版权和许可声明。第三方项目、资讯正文、品牌和聊天数据分别适用各自的许可或授权。详见[第三方来源及风险提示](THIRD-PARTY.md)。
 
----
-
-## 🚀 快速开始
-
-### 安装步骤
-
-```bash
-# 1. 克隆仓库
-git clone https://github.com/JaceLee1/feishu-cli-skills.git
-cd feishu-cli-skills
-
-# 2. 安装 lark-cli
-npm install -g @larksuite/cli
-
-# 3. 配置飞书应用
-lark-cli config init
-lark-cli auth login
-
-# 4. 安装 AI Agent（Claude Code）
-npm install -g @anthropic-ai/claude-code
-
-# 5. 链接 Skills（软链接方式）
-# Windows (管理员 PowerShell)
-New-Item -ItemType SymbolicLink -Path "C:\Users\你的用户名\.openclaw\workspace\skills\lark-content-factory" -Target "D:\claude 技能包\skills\lark-content-factory"
-New-Item -ItemType SymbolicLink -Path "C:\Users\你的用户名\.openclaw\workspace\skills\lark-meeting-automation" -Target "D:\claude 技能包\skills\lark-meeting-automation"
-New-Item -ItemType SymbolicLink -Path "C:\Users\你的用户名\.openclaw\workspace\skills\lark-doc-enhancer" -Target "D:\claude 技能包\skills\lark-doc-enhancer"
-New-Item -ItemType SymbolicLink -Path "C:\Users\你的用户名\.openclaw\workspace\skills\lark-project-setup" -Target "D:\claude 技能包\skills\lark-project-setup"
-New-Item -ItemType SymbolicLink -Path "C:\Users\你的用户名\.openclaw\workspace\skills\info-monitor" -Target "D:\claude 技能包\skills\info-monitor"
-
-# macOS/Linux
-ln -s /path/to/feishu-cli-skills/skills/* ~/.openclaw/workspace/skills/
-```
-
-### 快速测试
-
-```bash
-# 启动 Claude Code
-claude
-
-# 测试命令
-用户：帮我创建一个飞书文档，标题是"技能包测试"
-用户：帮我安排一个会议，参会人有张三和李四
-用户：帮我创建新项目"电商平台重构"
-```
-
----
-
-## 📊 性能提升
-
-| 操作 | 手动时间 | AI 时间 | 节省 |
-|------|----------|---------|------|
-| 会议纪要 | 60 分钟 | 5 分钟 | 92% |
-| 项目 Setup | 100 分钟 | 2 分钟 | 98% |
-| 文档增强 | 30 分钟 | 3 分钟 | 90% |
-| 会议安排 | 45 分钟 | 5 分钟 | 89% |
-
----
-
-## 📖 详细文档
-
-- **安装指南**: [installation-guide.md](installation-guide.md)
-- **使用指南**: [usage-guide.md](usage-guide.md)
-- **开发规划**: [feishu-cli-skills-plan.md](feishu-cli-skills-plan.md)
-- **执行总结**: [feishu-cli-skills-summary.md](feishu-cli-skills-summary.md)
-
----
-
-## 🔄 同步更新
-
-```bash
-# 拉取最新技能包
-cd feishu-cli-skills
-git pull origin main
-
-# Skills 会自动同步（因为是软链接）
-```
-
----
-
-## 🔗 相关资源
-
-- [飞书开放平台](https://open.feishu.cn/)
-- [lark-cli GitHub](https://github.com/larksuite/cli)
-- [飞书 API 文档](https://open.feishu.cn/document/)
-- [Claude Code](https://claude.ai/code)
-
----
-
-## 📝 更新日志
-
-### v1.0.0 (2026-04-12)
-
-**新增**:
-- lark-content-factory v1.0
-- lark-meeting-automation v1.0
-- lark-doc-enhancer v1.0
-- lark-project-setup v1.0
-- info-monitor v1.0
-
-**文档**:
-- 完整使用手册
-- 安装指南
-- 常见问题解答
-
----
-
-**维护者**: JaceLee1  
-**GitHub**: https://github.com/JaceLee1
+提及飞书、微信等平台仅用于说明兼容目标，不代表获得官方背书。示例按现状提供，站点可用性、处理结果和外部服务兼容性请在使用前核验。

@@ -1,43 +1,7 @@
-# WeChat Radar Skill
+# WeChat Radar 使用说明
 
-这是对 [joeseesun/wechat-radar](https://github.com/joeseesun/wechat-radar) 的本地 Skill 封装说明，用于把 WeChat Radar 作为可复用能力沉淀到个人 GitHub Skill 仓库中。
+[技能说明](SKILL.md) · [第三方来源](../../THIRD-PARTY.md) · [返回项目](../../README.md)
 
-## 能力定位
+这个目录用于了解按日期整理话题、链接和群日报的需求。仅包含说明，未附带聊天数据、第三方看板软件或运行依赖。可用[模拟消息示例](../../usage-guide.md)检查结果格式。
 
-WeChat Radar 是一个本地优先的微信群聊情报看板，核心价值是把 noisy group chats 转成 daily intelligence dashboard。
-
-它可以帮助你：
-
-- 按日期查看微信群消息情报。
-- 聚合跨群话题。
-- 去重整理文章和工具链接。
-- 查看 @ 我的消息。
-- 生成单群日报。
-- 将微信群信息复制给 AI 做二次分析。
-
-## 推荐调用方式
-
-你可以这样对 AI 说：
-
-```text
-用 wechat-radar 帮我分析怎么搭建微信群情报看板
-```
-
-```text
-帮我根据 WeChat Radar 的说明，列一份本地安装步骤
-```
-
-```text
-我想把微信群消息做成每日情报工作台，调用 wechat-radar 这个 skill
-```
-
-## 上游项目
-
-- GitHub：<https://github.com/joeseesun/wechat-radar>
-- License：MIT
-
-## 安全提醒
-
-不要上传真实微信聊天数据库、截图、密钥、会话、cookie、`.env.local` 或 `~/.wechat-radar/` 目录内容。
-
-建议先用测试号、小号、demo 数据验证，不建议直接使用主力微信号。
+原始上游仓库与依赖的版本、许可尚未核实。请勿依据历史版本号或同名镜像安装程序、处理账号数据或向客户交付。
